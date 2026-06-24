@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chow Haul — Veteran-Owned Mobile Eatery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── DARK THEME (default) ─────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg:      #0D0D0B;
+  --surface: #181815;
+  --card:    #1F1F1C;
+  --rule:    #2E2E29;
+  --ember:   #E8521A;
+  --ember-h: #D44815;
+  --text:    #F0E8D5;
+  --muted:   #7A7060;
+  --light:   #B0A494;
+  --nav-bg:  rgba(13,13,11,0.95);
+  --logo-bg: #F0E8D5;
+  --logo-fg: #0D0D0B;
+  --grain-op: 0.055;
+  --glow-op:  0.10;
+
+  --f-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+  --max: 1080px;
+  --r: 2px;
+}
+
+/* ── LIGHT THEME ──────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:      #F5F0E8;
+  --surface: #EDEAE0;
+  --card:    #E4E0D4;
+  --rule:    #D0C8B8;
+  --ember:   #C94010;
+  --ember-h: #A83309;
+  --text:    #1A1916;
+  --muted:   #8A7D6A;
+  --light:   #5C5244;
+  --nav-bg:  rgba(245,240,232,0.96);
+  --logo-bg: #1A1916;
+  --logo-fg: #F5F0E8;
+  --grain-op: 0.03;
+  --glow-op:  0.06;
+}
+
+/* ── RESET ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s, color 0.25s;
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ── UTILITY ──────────────────────────────────────────────── */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+
+.eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ember);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: var(--ember); }
+
+h2.section-head {
+  font-family: var(--f-head);
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--r);
+  transition: all 0.18s;
+}
+.btn-fill { background: var(--ember); color: #fff; }
+.btn-fill:hover { background: var(--ember-h); }
+.btn-outline { border: 1px solid var(--rule); color: var(--light); }
+.btn-outline:hover { border-color: var(--light); color: var(--text); }
+
+/* ── NAV ──────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 60px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.nav-logo { display: flex; align-items: center; gap: 0.85rem; }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--logo-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.25s;
+}
+.logo-icon svg { width: 22px; height: 22px; }
+
+.logo-wordmark { display: flex; flex-direction: column; line-height: 1; }
+.logo-wordmark .brand {
+  font-family: var(--f-head);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: color 0.25s;
+}
+.logo-wordmark .sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--light);
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links .cta a {
+  color: var(--ember);
+  border: 1px solid var(--ember);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--r);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-links .cta a:hover { background: var(--ember); color: #fff; }
+
+/* Theme toggle */
+.theme-toggle {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--light);
+  transition: border-color 0.15s, color 0.15s, background 0.25s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--light); color: var(--text); }
+.theme-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+/* Show/hide sun vs moon icons */
+.icon-sun  { display: none; }
+.icon-moon { display: block; }
+[data-theme="light"] .icon-sun  { display: block; }
+[data-theme="light"] .icon-moon { display: none; }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 1px; transition: background 0.25s; }
+
+/* ── HERO ─────────────────────────────────────────────────── */
+/* Hero is always dark — it anchors the brand regardless of theme */
+#home {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 60px 2rem 5rem;
+  position: relative; overflow: hidden;
+  background: #0D0D0B;
+}
+
+/* Force hero text colours to always read on dark */
+#home .hero-hl .line1 { color: #F0E8D5; }
+#home .hero-sub { color: #B0A494; }
+#home .scroll-bar span { color: #7A7060; }
+#home .scroll-bar .tick { background: linear-gradient(to bottom, transparent, #7A7060); }
+#home .eyebrow { color: #E8521A; }
+#home .eyebrow::before { background: #E8521A; }
+
+/* Grain texture */
+#home::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+/* Ember radial glow */
+#home::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -60px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(232,82,26,0.10) 0%, transparent 68%);
+  pointer-events: none; z-index: 0;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+/* "CHOW HAUL" as the massive hero word */
+.hero-hl {
+  font-family: var(--f-head);
+  font-size: clamp(5rem, 16vw, 11.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-hl .line1 { display: block; color: var(--text); }
+.hero-hl .line2 { display: block; color: var(--ember); font-style: italic; }
+
+.hero-sub {
+  font-size: 0.95rem;
+  color: var(--light);
+  max-width: 420px;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.scroll-bar {
+  position: absolute; right: 2rem; bottom: 3.5rem; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.scroll-bar span { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; }
+.scroll-bar .tick { width: 1px; height: 48px; background: linear-gradient(to bottom, transparent, var(--muted)); animation: tick 2s ease-in-out infinite; }
+@keyframes tick { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* ── MENU ─────────────────────────────────────────────────── */
+#menu { padding: 6rem 0; }
+
+.menu-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ember);
+  padding: 0.65rem 1rem;
+  border-radius: var(--r);
+  margin-bottom: 2.5rem;
+  max-width: 520px;
+  background: var(--surface);
+}
+
+.menu-list { border-top: 1px solid var(--rule); }
+
+.menu-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.15s, padding 0.15s, margin 0.15s;
+  border-radius: var(--r);
+}
+.menu-entry:hover {
+  background: var(--surface);
+  padding: 1.4rem 1rem;
+  margin: 0 -1rem;
+}
+.entry-name {
+  font-family: var(--f-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.entry-desc { font-size: 0.84rem; color: var(--light); line-height: 1.55; }
+.entry-price {
+  font-family: var(--f-head);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  text-align: right;
+}
+.entry-price .alt { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 500; margin-top: 2px; letter-spacing: 0.05em; font-family: var(--f-body); }
+
+.menu-cta { margin-top: 2.5rem; display: flex; align-items: center; gap: 1rem; }
+.menu-cta p { font-size: 0.82rem; color: var(--muted); }
+
+/* ── ABOUT ────────────────────────────────────────────────── */
+#about {
+  padding: 6rem 0;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.25s;
+}
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+
+.about-logo-display {
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  aspect-ratio: 4/3;
+  transition: background 0.25s, border-color 0.25s;
+}
+.about-logo-display svg { width: min(260px, 80%); }
+
+/* SVG text inside logo display must flip with theme */
+.logo-svg-text { fill: var(--text); transition: fill 0.25s; }
+[data-theme="light"] .logo-svg-text { fill: #1A1916; }
+[data-theme="dark"]  .logo-svg-text { fill: white; }
+
+.about-text p { font-size: 0.9rem; color: var(--light); line-height: 1.8; margin-bottom: 1rem; }
+.about-text p strong { color: var(--text); font-weight: 500; }
+
+.stat-row { display: flex; gap: 0; margin-top: 2rem; border: 1px solid var(--rule); }
+.stat { flex: 1; padding: 1rem; border-right: 1px solid var(--rule); text-align: center; }
+.stat:last-child { border-right: none; }
+.stat .val { font-family: var(--f-head); font-size: 1.4rem; font-weight: 800; color: var(--text); display: block; }
+.stat .lbl { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+/* ── EVENTS & CATERING ────────────────────────────────────── */
+#events { padding: 6rem 0; }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 2.5rem;
+}
+
+.event-card {
+  background: var(--bg);
+  padding: 2.25rem;
+  transition: background 0.15s;
+}
+.event-card:hover { background: var(--card); }
+
+.event-icon {
+  width: 40px; height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.event-icon svg { width: 18px; height: 18px; fill: var(--ember); }
+
+.event-card h3 {
+  font-family: var(--f-head);
+  font-size: 1.2rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.event-card p { font-size: 0.85rem; color: var(--light); line-height: 1.65; margin-bottom: 1.25rem; }
+
+.upcoming-head {
+  font-family: var(--f-head);
+  font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.25rem; margin-top: 2.5rem;
+}
+
+.events-schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.schedule-row {
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+.sched-date { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); font-weight: 600; }
+.sched-loc { font-size: 0.85rem; color: var(--text); }
+.sched-time { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+.catering-cta {
+  margin-top: 2.5rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 2rem 2.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  border-radius: var(--r);
+  transition: background 0.25s;
+}
+.catering-cta-text h3 {
+  font-family: var(--f-head);
+  font-size: 1.3rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.catering-cta-text p { font-size: 0.84rem; color: var(--light); }
+
+/* ── CONTACT BAR ──────────────────────────────────────────── */
+.contact-bar {
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem 0;
+  transition: background 0.25s;
+}
+.contact-bar .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.contact-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--light); }
+.contact-item svg { width: 14px; height: 14px; fill: var(--ember); flex-shrink: 0; }
+.contact-item a { color: var(--light); transition: color 0.15s; }
+.contact-item a:hover { color: var(--text); }
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer { padding: 2.5rem 0; }
+footer .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-left .brand { font-family: var(--f-head); font-weight: 800; font-size: 1.1rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.footer-left .copy { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+.vet-badge { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
+.vet-badge::before { content: '✦'; color: var(--ember); }
+
+/* ── MOBILE ───────────────────────────────────────────────── */
+@media(max-width: 860px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  #home { padding: 60px 1.5rem 4rem; }
+  .scroll-bar { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-logo-display { max-width: 320px; }
+  .events-grid { grid-template-columns: 1fr; }
+  .events-schedule { grid-template-columns: 1fr; }
+  .catering-cta { flex-direction: column; align-items: flex-start; }
+  .wrap { padding: 0 1.5rem; }
+  #menu, #about, #events { padding: 4rem 0; }
+  .schedule-row { grid-template-columns: 80px 1fr; }
+  .sched-time { display: none; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .scroll-bar .tick { animation: none; }
+  body, nav, .logo-icon, .logo-wordmark .brand, .about-logo-display, #about, .catering-cta, .contact-bar { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV ───────────────────────────────────────────────────── -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2v4c0 1.1.9 2 2 2h.5v10.5a.5.5 0 001 0V8H10c1.1 0 2-.9 2-2V2h-1v3H9V2H8v3H7V2H6z" fill="var(--logo-fg)"/>
+        <path d="M16 2c-1.7 0-3 1.8-3 4 0 1.5.8 2.8 2 3.4V18.5a.5.5 0 001 0V9.4c1.2-.6 2-1.9 2-3.4 0-2.2-1.3-4-2-4z" fill="var(--logo-fg)"/>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <span class="brand">Chow Haul</span>
+      <span class="sub">Veteran-Owned · Mobile Eatery</span>
+    </div>
+  </a>
+
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li class="cta"><a href="order.html">Order Now</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
+      <!-- Moon: shown in dark mode -->
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+      <!-- Sun: shown in light mode -->
+      <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 17a5 5 0 100-10 5 5 0 000 10zm0-13a1 1 0 011 1v1a1 1 0 01-2 0V5a1 1 0 011-1zm0 15a1 1 0 011 1v1a1 1 0 01-2 0v-1a1 1 0 011-1zm8.66-10a1 1 0 01-.366 1.366l-.866.5a1 1 0 01-1-1.732l.866-.5A1 1 0 0120.66 9zm-15 8.66a1 1 0 01-.366 1.366l-.866.5a1 1 0 01-1-1.732l.866-.5a1 1 0 011.366.366zM21 12a1 1 0 01-1 1h-1a1 1 0 010-2h1a1 1 0 011 1zM5 12a1 1 0 01-1 1H3a1 1 0 010-2h1a1 1 0 011 1zm14.66 6.66a1 1 0 01-1.366.366l-.866-.5a1 1 0 011-1.732l.866.5a1 1 0 01.366 1.366zM6.34 8a1 1 0 01-1.366.366l-.866-.5A1 1 0 015.1 6.134l.866.5A1 1 0 016.34 8z"/></svg>
+    </button>
+    <button class="hamburger" aria-label="Open menu" onclick="toggleNav(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO ──────────────────────────────────────────────────── -->
+<section id="home">
+  <div class="hero-content">
+    <div class="eyebrow" style="margin-bottom:1rem;">Veteran-Owned · Mobile Eatery · Est. 2026</div>
+    <h1 class="hero-hl">
+      <span class="line1">Chow</span>
+      <span class="line2">Haul.</span>
+    </h1>
+    <p class="hero-sub">Real food made with real care — every item, every order, every time. We're on a mission to serve food that's genuinely worth pulling over for.</p>
+    <div class="hero-actions">
+      <a href="order.html" class="btn btn-fill">Order Now</a>
+      <a href="#menu" class="btn btn-outline">See This Week's Menu</a>
+    </div>
+  </div>
+  <div class="scroll-bar">
+    <div class="tick"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MENU ──────────────────────────────────────────────────── -->
+<section id="menu">
+  <div class="wrap">
+    <div class="eyebrow">What We're Serving</div>
+    <h2 class="section-head">This Week's Menu</h2>
+
+    <div class="menu-note">
+      ⟳ &nbsp;Our menu rotates weekly. Follow <strong>@chow_haul</strong> on Instagram for updates.
+    </div>
+
+    <div class="menu-list" id="menu-list"></div>
+
+    <div class="menu-cta">
+      <a href="order.html" class="btn btn-fill">Place an Order</a>
+      <p>Pick it up at the truck — we'll have it ready.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT ─────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-logo-display">
+        <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-45, 150, 110)">
+            <rect x="110" y="20" width="10" height="90" rx="5" class="logo-svg-text"/>
+            <rect x="96" y="20" width="6" height="38" rx="3" class="logo-svg-text"/>
+            <rect x="104" y="20" width="6" height="38" rx="3" class="logo-svg-text"/>
+            <rect x="114" y="20" width="6" height="38" rx="3" class="logo-svg-text"/>
+            <rect x="122" y="20" width="6" height="38" rx="3" class="logo-svg-text"/>
+            <rect x="96" y="52" width="32" height="8" rx="4" class="logo-svg-text"/>
+          </g>
+          <g transform="rotate(45, 150, 110)">
+            <rect x="138" y="20" width="10" height="120" rx="5" class="logo-svg-text"/>
+            <path d="M148 20 C155 30 158 55 148 68 L138 68 L138 20 Z" class="logo-svg-text"/>
+          </g>
+          <text x="150" y="168" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="42" letter-spacing="6" class="logo-svg-text">CHOW HAUL</text>
+          <rect x="30" y="178" width="240" height="2" class="logo-svg-text"/>
+          <rect x="30" y="183" width="240" height="1" class="logo-svg-text" opacity="0.5"/>
+          <text x="150" y="205" text-anchor="middle" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="13" letter-spacing="3.5" class="logo-svg-text" opacity="0.7">VETERAN-OWNED · MOBILE EATERY</text>
+        </svg>
+      </div>
+
+      <div class="about-text">
+        <div class="eyebrow">Our Story</div>
+        <h2 class="section-head">Good food.<br>No shortcuts.</h2>
+        <p>Chow Haul started with a simple obsession: <strong>make food worth talking about.</strong> Every item on the menu gets the same attention — the ingredients, the technique, the flavor. We don't have a throwaway option.</p>
+        <p>Everything is made to order. The beef is smashed fresh, the bologna is smoked over hardwood, the fries are hand-cut and fried in beef tallow. <strong>No reheating, no corners cut, no exceptions</strong> — and at a price you'll feel good about.</p>
+        <p>When you pull up to Chow Haul, you're supporting a small business that genuinely cares about what it puts out. We appreciate every single order.</p>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="val">Est.</span>
+            <span class="lbl">2026</span>
+          </div>
+          <div class="stat">
+            <span class="val">100%</span>
+            <span class="lbl">Made to Order</span>
+          </div>
+          <div class="stat">
+            <span class="val">Vet</span>
+            <span class="lbl">Owned</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS & CATERING ─────────────────────────────────────── -->
+<section id="events">
+  <div class="wrap">
+    <div class="eyebrow">Events & Catering</div>
+    <h2 class="section-head">Find Us & Book Us</h2>
+
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5S13.4 11.5 12 11.5z"/></svg>
+        </div>
+        <h3>Regular Stops</h3>
+        <p>We post our weekly schedule every Monday. Follow <strong style="color:var(--text)">@chow_haul</strong> on Instagram to know where we'll be that week.</p>
+        <a href="https://instagram.com/chow_haul" class="btn btn-outline" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <h3>Private Events</h3>
+        <p>Birthdays, corporate lunches, neighborhood pop-ups, graduations — if you're feeding a crowd, we want to be there. Minimum 20 guests.</p>
+        <a href="mailto:chowhaul72@gmail.com?subject=Private%20Event%20Inquiry" class="btn btn-outline">Get a Quote</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+        </div>
+        <h3>Office Catering</h3>
+        <p>We pull up, you eat. One-time company lunches or recurring drop-ins — we'll build something that works for your headcount and budget.</p>
+        <a href="mailto:chowhaul72@gmail.com?subject=Office%20Catering%20Inquiry" class="btn btn-outline">Email Us</a>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+        </div>
+        <h3>Food Truck Festivals</h3>
+        <p>We participate in local food truck events across the area. Check the schedule below or DM us on Facebook to find out when we're near you.</p>
+        <a href="https://facebook.com/ChowHaul" class="btn btn-outline" target="_blank" rel="noopener">Find us on Facebook</a>
+      </div>
+    </div>
+
+    <div class="upcoming-head">Upcoming Locations</div>
+    <div class="events-schedule" id="events-schedule"></div>
+
+    <div class="catering-cta">
+      <div class="catering-cta-text">
+        <h3>Need us at your event?</h3>
+        <p>Send us the details — date, location, and headcount. We'll get back to you within 24 hours.</p>
+      </div>
+      <a href="mailto:chowhaul72@gmail.com?subject=Catering%20Request" class="btn btn-fill" style="white-space:nowrap;">Email Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAR ───────────────────────────────────────────── -->
+<div class="contact-bar">
+  <div class="wrap">
+    <div class="contact-item">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <a href="mailto:chowhaul72@gmail.com">chowhaul72@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4c0 3.2-2.6 5.8-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2zm-.2 2C5.6 4 4 5.6 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8c2 0 3.6-1.6 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zM12 7c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5 2.2-5 5-5zm0 2c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3zm5.2-3.2c.7 0 1.2.5 1.2 1.2s-.5 1.2-1.2 1.2-1.2-.5-1.2-1.2.5-1.2 1.2-1.2z"/></svg>
+      <a href="https://instagram.com/chow_haul" target="_blank" rel="noopener">@chow_haul</a>
+    </div>
+    <div class="contact-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 008.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+      <a href="https://facebook.com/ChowHaul" target="_blank" rel="noopener">@ Chow Haul</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-left">
+      <div class="brand">Chow Haul</div>
+      <div class="copy">© 2026 Chow Haul LLC. All rights reserved.</div>
+    </div>
+    <div class="vet-badge">Veteran-Owned &amp; Operated</div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     EDITABLE CONFIGS
+     ─ MENU_ITEMS: update weekly. Fields: name, desc, price, altPrice (opt)
+     ─ UPCOMING_EVENTS: update weekly. Fields: date, location, time
+════════════════════════════════════════════════════════════ -->
+<script>
+
+const MENU_ITEMS = [
+  {
+    name: "Smashburger",
+    desc: "Two beef patties smashed hot on the griddle for crispy edges and max flavor — stacked with your choice of toppings.",
+    price: "$10"
+  },
+  {
+    name: "Kentucky Stampede Burger",
+    desc: "Double smash burger with bacon, crispy fried onions, and homemade BBQ sauce.",
+    price: "$13"
+  },
+  {
+    name: "Smoked Fried Bologna Sandwich",
+    desc: "Roll bologna smoked over hardwood, thick-sliced and griddled with cheese and homemade BBQ sauce.",
+    price: "$9"
+  },
+  {
+    name: "Loaded Fries",
+    desc: "Hand-cut fries, fried in beef tallow, topped with cheese, bacon, and house-made ranch.",
+    price: "$10"
+  },
+  {
+    name: "Fries",
+    desc: "Hand-cut and fried in beef tallow.",
+    price: "$5"
+  },
+  {
+    name: "Cookie",
+    desc: "Ask about today's flavor.",
+    price: "$2",
+    altPrice: "or $20 / dozen"
+  }
+];
+
+const UPCOMING_EVENTS = [
+  { date: "TUE 6/24", location: "TBD — check Instagram", time: "11am–Sold Out" },
+  { date: "WED 6/25", location: "TBD — check Instagram", time: "11am–Sold Out" },
+  { date: "THU 6/26", location: "TBD — check Instagram", time: "11am–Sold Out" },
+  { date: "FRI 6/27", location: "TBD — check Instagram", time: "11am–Sold Out" },
+  { date: "SAT 6/28", location: "TBD — check Instagram", time: "11am–Sold Out" },
+  { date: "SUN 6/29", location: "TBD — check Instagram", time: "11am–Sold Out" },
+];
+
+// ── Render menu ────────────────────────────────────────────
+document.getElementById('menu-list').innerHTML = MENU_ITEMS.map(item => `
+  <div class="menu-entry">
+    <div>
+      <div class="entry-name">${item.name}</div>
+      <div class="entry-desc">${item.desc}</div>
+    </div>
+    <div class="entry-price">
+      ${item.price}
+      ${item.altPrice ? `<span class="alt">${item.altPrice}</span>` : ''}
+    </div>
+  </div>
+`).join('');
+
+// ── Render events ──────────────────────────────────────────
+document.getElementById('events-schedule').innerHTML = UPCOMING_EVENTS.map(e => `
+  <div class="schedule-row">
+    <span class="sched-date">${e.date}</span>
+    <span class="sched-loc">${e.location}</span>
+    <span class="sched-time">${e.time}</span>
+  </div>
+`).join('');
+
+// ── Theme toggle ───────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  try { localStorage.setItem('chowhaul-theme', next); } catch(e) {}
+}
+
+// Apply saved or system preference on load
+(function initTheme() {
+  let saved;
+  try { saved = localStorage.getItem('chowhaul-theme'); } catch(e) {}
+  const preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', preferred);
+})();
+
+// ── Mobile nav ─────────────────────────────────────────────
+function toggleNav(btn) {
+  const links = document.querySelector('.nav-links');
+  const open = links.style.display === 'flex';
+  links.style.cssText = open
+    ? ''
+    : 'display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);padding:1.25rem 2rem;border-bottom:1px solid var(--rule);gap:1rem;z-index:99;';
+}
+</script>
+</body>
+</html>
